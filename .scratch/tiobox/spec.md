@@ -56,7 +56,7 @@ TíoBox: una página web estática, mobile-first, que imita (con marca, textos y
 
 ### Head / metadata
 - `lang="es-AR"`, `<meta name="robots" content="noindex, nofollow">`, viewport meta, `color-scheme: light`.
-- `<title>`: "TíoBox — Tenés un regalo". Meta description neutral (no "tío" outside the brand, no "bebé"/"embarazo"). No Open Graph image.
+- `<title>`: "LittleBox — Tenés un regalo". Meta description neutral (no "tío" outside the brand, no "bebé"/"embarazo"). No Open Graph image.
 - Favicon: inline SVG data URI of the gift box. No image files.
 
 ### Visual identity
@@ -69,9 +69,9 @@ TíoBox: una página web estática, mobile-first, que imita (con marca, textos y
 ### Fixed copy (verbatim)
 
 **Tarjeta**
-- Wordmark: TíoBox
+- Wordmark: LittleBox
 - Tagline: "Tarjeta de regalo · Experiencia única"
-- "Para: Lucas" — "De: los futuros papás"
+- "Para: Lucas" — "De: Nico y Dali"
 - Title: "Lucas, tenés un regalo 🎁"
 - Body: "Alguien pensó que te merecías una experiencia inolvidable. Y no, no es un fin de semana en un spa."
 - Button: "Abrir mi regalo"
@@ -79,13 +79,13 @@ TíoBox: una página web estática, mobile-first, que imita (con marca, textos y
 
 **Elección**
 - Title: "Elegí tu experiencia"
-- Body: "Tenemos dos opciones en el catálogo. Elegí con el corazón."
-- Card 1: "Experiencia Sobrino" — "Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., un fan número uno de por vida." · "Duración: para siempre." — Button "Elegir Sobrino"
-- Card 2: "Experiencia Sobrina" — "Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., una fan número uno de por vida." · "Duración: para siempre." — Button "Elegir Sobrina"
-- Both cards share identical structure and styling.
+- Body: "Tenemos dos opciones en el catálogo. Elegí con cuidado (no reembolsable)."
+- Card 1: "Experiencia Sobrino" — "Incluye: partidos de futbol, asados, preguntas que no se le puede hacer a los padres y malcriarlo (no mucho, por favor)." · "Duración: para siempre." — Button "Elegir Sobrino"
+- Card 2: "Experiencia Sobrina" — "Incluye: dejarse peinar y/o maquillar, malcriarla (no mucho, por favor), si quiere jugar al fubol que no sea patadura como Luli (nah chiste)." · "Duración: para siempre." — Button "Elegir Sobrina"
+- Both cards share identical structure and styling (the "Incluye" texts differ by the owner's choice).
 
 **Revelación**
-- Twist line: "Elegiste **{Sobrino|Sobrina}**. Excelente gusto. Mínimo problema: todavía no sabemos si es sobrino o sobrina. 🤷" — only the chosen word changes.
+- Twist line: "Elegiste **{Sobrino|Sobrina}**. Excelente gusto. Pequeño problema: todavía no sabemos si es sobrino o sobrina. 🤷" — only the chosen word changes.
 - "Pero hay algo que sí es seguro:"
 - Headline: "¡Vas a ser tío! 🎉"
 - Experience card: "Experiencia: Ser Tío" · "Válido para: Lucas" · "Duración: toda la vida" · "Fecha de entrega: cuando el bebé quiera"
@@ -140,7 +140,7 @@ Revelación --[Volver a abrir]--> Tarjeta (confetti stopped, reveal reset)
 - No external URL (`http://`/`https://`) in `src`, `href`, CSS `url()` or JS imports of the published files.
 - No `<form>`, no `localStorage`/`sessionStorage`/`document.cookie`.
 - No "bigbox" anywhere in published files (case-insensitive).
-- `<title>` contains no "tío"/"tio"/"bebé"/"embarazo" other than inside the brand "TíoBox".
+- `<title>` and description contain no "tío"/"tio"/"bebé"/"embarazo", and "TíoBox" never appears in the page (the visible brand is "LittleBox").
 - Key fixed copy phrases are present (e.g. "Abrir mi regalo", "Elegir Sobrino", "Elegir Sobrina", "¡Vas a ser tío!", "Volver a abrir", "cuando el bebé quiera").
 
 **Prior art:** none — the repo has no code yet.
@@ -158,3 +158,7 @@ Revelación --[Volver a abrir]--> Tarjeta (confetti stopped, reveal reset)
 - Domain vocabulary: **Tarjeta** (gift-card cover screen), **Elección** (catalog screen), **Revelación** (reveal screen), **línea del giro** (choice-dependent twist line), **ficha de la experiencia** (the "Ser Tío" details card).
 - The fixed copy is final; implementers must not rewrite it.
 - Sender is Lucas's brother (and partner), signed generically as "los futuros papás".
+
+## Changelog
+
+- 2026-12-08: copy changes requested by the owner after the first build. Visible brand is now **LittleBox** ("TíoBox" would spoil the surprise; TíoBox stays as the project name). Sender is "Nico y Dali" (first names only). New "Incluye" texts per option, "Elegí con cuidado (no reembolsable)" and "Pequeño problema".

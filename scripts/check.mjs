@@ -73,12 +73,15 @@ const spoiler = /t[ií]o|beb[eé]|embarazo/i;
 const title = (html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1];
 if (!title) fail('Falta <title>.');
 else {
-  if (title.trim() !== 'TíoBox — Tenés un regalo') fail(`El <title> no es "TíoBox — Tenés un regalo": "${title}".`);
-  if (spoiler.test(title.replace(/TíoBox/g, ''))) fail(`El <title> spoilea: "${title}".`);
+  if (title.trim() !== 'LittleBox — Tenés un regalo') fail(`El <title> no es "LittleBox — Tenés un regalo": "${title}".`);
+  if (spoiler.test(title)) fail(`El <title> spoilea: "${title}".`);
 }
 const desc = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/i) || [])[1];
 if (desc === undefined) fail('Falta <meta name="description">.');
-else if (spoiler.test(desc.replace(/TíoBox/g, ''))) fail(`La descripción spoilea: "${desc}".`);
+else if (spoiler.test(desc)) fail(`La descripción spoilea: "${desc}".`);
+
+// La marca visible es "LittleBox": "TíoBox" spoilearía la sorpresa
+if (/T[ií]oBox/i.test(html)) fail('La página muestra "TíoBox": la marca visible tiene que ser "LittleBox".');
 
 // Fallback sin JS
 const noscript = (html.match(/<noscript>(?:(?!<\/noscript>)[\s\S])*¡Vas a ser tío!(?:(?!<\/noscript>)[\s\S])*<\/noscript>/));
@@ -86,22 +89,23 @@ if (!noscript) fail('No hay un <noscript> que diga "¡Vas a ser tío!".');
 
 // Copy fija (textual)
 const COPY = [
+  'LittleBox',
   'Tarjeta de regalo · Experiencia única',
   'Lucas, tenés un regalo',
   'Alguien pensó que te merecías una experiencia inolvidable. Y no, no es un fin de semana en un spa.',
   'Abrir mi regalo',
   'Letra chica: válido para 1 (un) Lucas. Intransferible. No canjeable por dinero ni por un perro.',
-  'los futuros papás',
+  'Nico y Dali',
   'Elegí tu experiencia',
-  'Tenemos dos opciones en el catálogo. Elegí con el corazón.',
+  'Tenemos dos opciones en el catálogo. Elegí con cuidado (no reembolsable).',
   'Experiencia Sobrino',
   'Experiencia Sobrina',
-  'Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., un fan número uno de por vida.',
-  'Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., una fan número uno de por vida.',
+  'Incluye: partidos de futbol, asados, preguntas que no se le puede hacer a los padres y malcriarlo (no mucho, por favor).',
+  'Incluye: dejarse peinar y/o maquillar, malcriarla (no mucho, por favor), si quiere jugar al fubol que no sea patadura como Luli (nah chiste).',
   'Duración: para siempre.',
   'Elegir Sobrino',
   'Elegir Sobrina',
-  'Excelente gusto. Mínimo problema: todavía no sabemos si es sobrino o sobrina.',
+  'Excelente gusto. Pequeño problema: todavía no sabemos si es sobrino o sobrina.',
   'Pero hay algo que sí es seguro:',
   '¡Vas a ser tío!',
   'Ser Tío',
