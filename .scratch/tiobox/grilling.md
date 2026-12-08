@@ -258,3 +258,6 @@ Desglose propuesto en tickets tracer-bullet (cada uno se puede demostrar solo). 
 ❓ **T3** - **Merge/split**: ¿Dejamos el script de chequeos estáticos dentro del ticket 1 (en vez de un ticket aparte), para que las restricciones estén protegidas desde el primer commit?
 
 ➡️ Sí, dentro del ticket 1. Ningún otro merge ni split.
+
+### Respuestas quiz de desglose
+Sí a T1, T2 y T3. Tickets escritos en `.scratch/tiobox/issues/` (01, 02, 03).
