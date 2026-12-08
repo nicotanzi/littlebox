@@ -1,4 +1,4 @@
-// Chequeos estáticos de TíoBox (Node, solo módulos built-in).
+// Chequeos estáticos de LittleBox (Node, solo módulos built-in).
 // No forma parte del sitio ni está enlazado desde la página.
 //
 // Uso, desde la raíz del repo:
