@@ -203,3 +203,58 @@ Alternativa: sin emojis, solo ilustraciones SVG propias.
 
 ### Respuestas Ronda 2
 Sí a todo (Q13–Q21). La copy queda fija tal como se propuso. Frontera vacía: **shared understanding confirmado** por el meta-agente en nombre del dueño. Se pasa a to-spec.
+
+---
+
+## to-spec — Chequeo de seams
+
+Propuesta de dónde se verifica la feature, desde el seam más alto posible y con el menor número de seams. No se agrega ningún framework de test ni dependencia.
+
+❓ **S1** - **Seam principal: la página servida, verificada a mano con un checklist**: ¿El seam principal es la página completa tal como la ve Lucas, abierta desde un servidor local estático (por ejemplo `python -m http.server`) en el navegador con viewport de celular? La spec incluye un **checklist de verificación manual** que recorre el comportamiento externo: Tarjeta → Elección → Revelación con cada opción, línea del giro correcta según la elección, recarga vuelve a la Tarjeta, teclado solo (Tab/Enter) completa el flujo y el foco va al título de cada pantalla, `prefers-reduced-motion` activado = sin temblor/confetti, JS desactivado = fallback con "¡Vas a ser tío!", layout a 375 px y a 1280 px.
+
+➡️ Sí: checklist manual en la página servida como seam principal (y único para el comportamiento interactivo).
+
+---
+
+❓ **S2** - **Seam secundario: un script de chequeos estáticos sin dependencias**: ¿Agregamos un único script Node sin dependencias (solo módulos built-in; Node ya está instalado en esta máquina) que lee los archivos publicados y falla si se rompe alguna restricción fija de `CLAUDE.md`? Chequea: existe `<meta name="robots" content="noindex, nofollow">`; `lang="es-AR"`; no hay ninguna URL externa (`http://`/`https://`) en `src`/`href`/`url()`/`import`; no hay `<form>`, ni `localStorage`/`sessionStorage`/`document.cookie`; no aparece "bigbox" (sin importar mayúsculas); el `<title>` no contiene "tío"/"bebé"/"embarazo" salvo la marca "TíoBox"; y las frases clave de la copy fija están presentes. Se corre con un comando de una línea documentado en la spec y no forma parte del sitio publicado (GitHub Pages lo sirve igual, pero no se enlaza desde la página).
+
+Alternativa: solo el checklist manual, sin script.
+
+➡️ Sí: un script de chequeos estáticos sin dependencias como segundo seam, para que las restricciones no se rompan en silencio.
+
+### Respuestas seams
+Sí a S1 y S2. El script va en una carpeta `scripts/` y no se enlaza desde la página. Spec escrita en `.scratch/tiobox/spec.md`.
+
+---
+
+## to-tickets — Quiz de desglose
+
+Desglose propuesto en tickets tracer-bullet (cada uno se puede demostrar solo). Lo va a implementar un único constructor, en orden.
+
+1. **Flujo completo navegable con copy fija y chequeos estáticos**
+   - **Blocked by:** ninguno (arranca ya).
+   - **Qué entrega:** la página abre en la Tarjeta, "Abrir mi regalo" lleva a la Elección, cada "Elegir…" lleva a la Revelación con la línea del giro correcta, "Volver a abrir" vuelve a la Tarjeta; recarga = Tarjeta; foco al título de cada pantalla; `aria-live` en la revelación; toda la copy fija; `<head>` completo (noindex, `es-AR`, título neutro, favicon SVG inline); fallback `<noscript>`. Estilo mínimo legible. Incluye el script de chequeos estáticos en `scripts/` pasando en verde.
+
+2. **Identidad visual TíoBox y layout responsive**
+   - **Blocked by:** 1.
+   - **Qué entrega:** paleta cálida neutra, wordmark SVG con nombre accesible, apariencia de gift card en la Tarjeta y de catálogo en la Elección (tarjetas idénticas), ficha de la experiencia, layout mobile-first (16 px, columna centrada ~480 px en escritorio, catálogo lado a lado desde ~640 px), foco visible, targets ≥ 44 px, contraste AA, emojis `aria-hidden`, `color-scheme: light`. Ítems 1–3, 6, 7, 11, 12 del checklist manual pasan.
+
+3. **Revelación animada y movimiento con `prefers-reduced-motion`**
+   - **Blocked by:** 2.
+   - **Qué entrega:** la secuencia de ~3 s (cajita SVG que tiembla y se abre → línea del giro → "¡Vas a ser tío!" + confetti en canvas propio + vibración → ficha, línea cariñosa y botón), entrada suave de pantallas y flotado de la Tarjeta; todo desactivado/reducido a fundido con `prefers-reduced-motion`; "Volver a abrir" corta el confetti y resetea la secuencia sin duplicados. Checklist manual completo (1–12) y script estático en verde.
+
+❓ **T1** - **Granularidad**: ¿Tres tickets está bien (ni muy grueso ni muy fino) para una página estática de un solo archivo HTML/CSS/JS?
+
+➡️ Sí, tres tickets.
+
+---
+
+❓ **T2** - **Bordes de bloqueo**: ¿Está bien la cadena lineal 1 → 2 → 3? El 3 depende del 2 porque el confetti y la cajita usan la paleta y los componentes visuales, y porque tocan los mismos archivos (con un solo constructor no se pierde paralelismo).
+
+➡️ Sí, cadena lineal.
+
+---
+
+❓ **T3** - **Merge/split**: ¿Dejamos el script de chequeos estáticos dentro del ticket 1 (en vez de un ticket aparte), para que las restricciones estén protegidas desde el primer commit?
+
+➡️ Sí, dentro del ticket 1. Ningún otro merge ni split.
