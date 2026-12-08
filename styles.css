@@ -1,40 +1,262 @@
-/* TíoBox — estilo mínimo legible (la identidad visual llega después). */
+/* TíoBox — identidad visual propia. Paleta cálida y neutra en género. */
 :root {
   color-scheme: light;
+  --crema: #fffaf2;
+  --arena: #f3e4c8;
+  --arena-oscura: #e6d2ae;
+  --fondo: #efe2cc;
+  --terracota: #a84b24;
+  --terracota-oscura: #8a3d1c;
+  --terracota-clara: #c2622f;
+  --mostaza: #e0a526;
+  --salvia: #4e6b53;
+  --salvia-clara: #a9bfa3;
+  --tinta: #2b211b;
+  --tinta-suave: #6b5546;
+  --radio: 20px;
+  --sombra: 0 10px 30px rgba(74, 46, 24, 0.14), 0 2px 6px rgba(74, 46, 24, 0.08);
 }
 
 * { box-sizing: border-box; }
 
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
   line-height: 1.5;
-  color: #2b211b;
-  background: #fbf4e8;
-}
-
-.app {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 24px 16px;
+  color: var(--tinta);
+  background-color: var(--fondo);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(224, 165, 38, 0.18), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(78, 107, 83, 0.14), transparent 45%);
+  background-attachment: fixed;
 }
 
 [hidden] { display: none !important; }
 
-.btn {
-  min-height: 44px;
-  padding: 10px 20px;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+.app {
+  width: 100%;
+  max-width: calc(480px + 32px);
+  margin: 0 auto;
+  padding: 24px 16px 40px;
 }
 
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
+p { margin: 0 0 1em; }
+
+/* ---------- Componentes compartidos ---------- */
+
+.screen {
+  background: var(--crema);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 24px 20px;
+}
+
+.screen-title { font-size: 1.6rem; font-weight: 800; }
+
+.screen-title:focus { outline: none; }
+.screen-title:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--terracota);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--terracota-oscura);
+  transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { background: var(--terracota-oscura); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--terracota-oscura); }
+
 :focus-visible {
-  outline: 3px solid #2b211b;
+  outline: 3px solid var(--tinta);
   outline-offset: 3px;
 }
 
-.catalogo { list-style: none; padding: 0; }
+dt { font-weight: 700; }
+dd { margin: 0; }
 
-dt { font-weight: 600; display: inline; }
-dd { display: inline; margin: 0; }
+/* ---------- Tarjeta (gift card) ---------- */
+
+.screen--tarjeta { padding: 0; overflow: hidden; }
+
+.gift-card__head {
+  position: relative;
+  padding: 22px 20px 18px;
+  background: var(--arena);
+  border-bottom: 2px dashed var(--arena-oscura);
+}
+
+/* Cinta decorativa de regalo que cruza la cabecera */
+.gift-card__head::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 36px;
+  width: 14px;
+  background: var(--mostaza);
+  opacity: 0.85;
+}
+
+.wordmark {
+  display: block;
+  width: 172px;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+.wordmark__text {
+  font-family: inherit;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  fill: var(--tinta);
+}
+
+.tagline {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--tinta-suave);
+}
+
+.gift-card__body { padding: 20px; }
+
+.para-de {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border: 1px solid var(--arena-oscura);
+  border-radius: 12px;
+  background: #fff;
+}
+.para-de div { display: flex; gap: 8px; }
+.para-de dt { min-width: 3.2em; color: var(--tinta-suave); font-weight: 600; }
+.para-de dd { font-weight: 700; }
+
+.letra-chica {
+  margin: 18px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+}
+
+/* ---------- Elección (catálogo) ---------- */
+
+.catalogo {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.experiencia {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 26px 18px 18px;
+  background: #fff;
+  border: 1px solid var(--arena-oscura);
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* Franja superior decorativa, igual en las dos tarjetas */
+.experiencia::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--salvia-clara) 0 16px, var(--mostaza) 16px 32px);
+}
+.experiencia h3 { font-size: 1.2rem; color: var(--salvia); }
+.experiencia p { font-size: 0.975rem; }
+.experiencia .duracion { font-weight: 700; }
+.experiencia .btn { margin-top: auto; }
+
+/* ---------- Revelación ---------- */
+
+.screen--revelacion { text-align: center; }
+
+.giro { font-size: 1.05rem; }
+.seguro { color: var(--tinta-suave); font-weight: 600; margin-bottom: 0.4em; }
+
+.titular {
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  font-weight: 900;
+  color: var(--terracota);
+  margin: 0 0 20px;
+}
+
+.ficha {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  text-align: left;
+  background: var(--arena);
+  border: 2px dashed var(--mostaza);
+  border-radius: 14px;
+}
+.ficha div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--arena-oscura);
+}
+.ficha div:last-child { border-bottom: 0; }
+.ficha dt { color: var(--tinta-suave); font-weight: 600; }
+.ficha dd { font-weight: 700; }
+
+.cierre { font-size: 1.1rem; font-style: italic; }
+
+/* ---------- Fallback sin JS ---------- */
+
+.screen-fallback {
+  background: var(--crema);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 32px 20px;
+  text-align: center;
+}
+.screen-fallback .brand { font-weight: 800; color: var(--tinta-suave); }
+
+/* ---------- Pantallas anchas ---------- */
+
+@media (min-width: 640px) {
+  .app { padding-top: 48px; }
+  .screen { padding: 32px; }
+  .screen--tarjeta { padding: 0; }
+  .gift-card__head { padding: 26px 32px 22px; }
+  .gift-card__body { padding: 24px 32px 28px; }
+  .btn { width: auto; min-width: 240px; }
+  .experiencia .btn { width: 100%; min-width: 0; }
+
+  /* La Elección se ensancha para el catálogo lado a lado */
+  body[data-pantalla="eleccion"] .app { max-width: calc(760px + 32px); }
+  .catalogo { grid-template-columns: 1fr 1fr; }
+}

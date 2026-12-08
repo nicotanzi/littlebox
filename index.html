@@ -11,20 +11,34 @@
   <link rel="stylesheet" href="styles.css">
   <noscript><style>.screen { display: none !important; }</style></noscript>
 </head>
-<body>
+<body data-pantalla="tarjeta">
   <main class="app">
 
     <section class="screen screen--tarjeta" id="tarjeta" aria-labelledby="tarjeta-titulo">
-      <p class="brand">TíoBox</p>
-      <p class="tagline">Tarjeta de regalo · Experiencia única</p>
-      <dl class="para-de">
-        <div><dt>Para:</dt> <dd>Lucas</dd></div>
-        <div><dt>De:</dt> <dd>los futuros papás</dd></div>
-      </dl>
-      <h1 class="screen-title" id="tarjeta-titulo" tabindex="-1">Lucas, tenés un regalo <span aria-hidden="true">🎁</span></h1>
-      <p>Alguien pensó que te merecías una experiencia inolvidable. Y no, no es un fin de semana en un spa.</p>
-      <button type="button" class="btn" data-action="abrir">Abrir mi regalo</button>
-      <p class="letra-chica">Letra chica: válido para 1 (un) Lucas. Intransferible. No canjeable por dinero ni por un perro.</p>
+      <div class="gift-card">
+        <header class="gift-card__head">
+          <svg class="wordmark" viewBox="0 0 172 40" role="img" aria-label="TíoBox" focusable="false">
+            <g aria-hidden="true">
+              <rect x="3" y="17" width="26" height="20" rx="3" fill="#A84B24"/>
+              <rect x="1" y="12" width="30" height="7" rx="2" fill="#C2622F"/>
+              <rect x="14" y="12" width="4" height="25" fill="#E0A526"/>
+              <path d="M16 12c-2-7-10-7-9-2.5S16 12 16 12zm0 0c2-7 10-7 9-2.5S16 12 16 12z" fill="#E0A526"/>
+            </g>
+            <text x="40" y="31" class="wordmark__text">TíoBox</text>
+          </svg>
+          <p class="tagline">Tarjeta de regalo · Experiencia única</p>
+        </header>
+        <div class="gift-card__body">
+          <dl class="para-de">
+            <div><dt>Para:</dt> <dd>Lucas</dd></div>
+            <div><dt>De:</dt> <dd>los futuros papás</dd></div>
+          </dl>
+          <h1 class="screen-title" id="tarjeta-titulo" tabindex="-1">Lucas, tenés un regalo <span aria-hidden="true">🎁</span></h1>
+          <p>Alguien pensó que te merecías una experiencia inolvidable. Y no, no es un fin de semana en un spa.</p>
+          <button type="button" class="btn" data-action="abrir">Abrir mi regalo</button>
+          <p class="letra-chica">Letra chica: válido para 1 (un) Lucas. Intransferible. No canjeable por dinero ni por un perro.</p>
+        </div>
+      </div>
     </section>
 
     <section class="screen screen--eleccion" id="eleccion" aria-labelledby="eleccion-titulo" hidden>
@@ -34,13 +48,13 @@
         <li class="experiencia">
           <h3>Experiencia Sobrino</h3>
           <p>Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., un fan número uno de por vida.</p>
-          <p>Duración: para siempre.</p>
+          <p class="duracion">Duración: para siempre.</p>
           <button type="button" class="btn" data-action="elegir" data-eleccion="Sobrino">Elegir Sobrino</button>
         </li>
         <li class="experiencia">
           <h3>Experiencia Sobrina</h3>
           <p>Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., una fan número uno de por vida.</p>
-          <p>Duración: para siempre.</p>
+          <p class="duracion">Duración: para siempre.</p>
           <button type="button" class="btn" data-action="elegir" data-eleccion="Sobrina">Elegir Sobrina</button>
         </li>
       </ul>
@@ -65,7 +79,7 @@
     <noscript>
       <section class="screen-fallback">
         <p class="brand">TíoBox</p>
-        <h1>¡Vas a ser tío! <span aria-hidden="true">🎉</span></h1>
+        <h1 class="titular">¡Vas a ser tío! <span aria-hidden="true">🎉</span></h1>
         <p>No hay nadie a quien nos guste más regalarle esto. Te queremos, tío.</p>
       </section>
     </noscript>

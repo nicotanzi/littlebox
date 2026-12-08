@@ -15,6 +15,7 @@
     Object.keys(pantallas).forEach(function (clave) {
       pantallas[clave].hidden = clave !== nombre;
     });
+    document.body.setAttribute('data-pantalla', nombre);
     var titulo = pantallas[nombre].querySelector('.screen-title');
     titulo.focus();
   }
