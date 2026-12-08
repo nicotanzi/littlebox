@@ -61,6 +61,19 @@
     </section>
 
     <section class="screen screen--revelacion" id="revelacion" aria-labelledby="revelacion-titulo" hidden>
+      <div class="cajita" aria-hidden="true">
+        <svg viewBox="0 0 120 110" focusable="false">
+          <g class="cajita__base">
+            <rect x="16" y="50" width="88" height="56" rx="6" fill="#A84B24"/>
+            <rect x="54" y="50" width="12" height="56" fill="#E0A526"/>
+          </g>
+          <g class="cajita__tapa">
+            <rect x="8" y="36" width="104" height="18" rx="5" fill="#C2622F"/>
+            <rect x="54" y="36" width="12" height="18" fill="#E0A526"/>
+            <path d="M60 36c-6-16-26-18-24-6s24 6 24 6zm0 0c6-16 26-18 24-6s-24 6-24 6z" fill="#E0A526"/>
+          </g>
+        </svg>
+      </div>
       <div class="anuncio" aria-live="polite" aria-atomic="true">
         <p class="giro" data-paso="giro">Elegiste <strong data-eleccion-texto>Sobrino</strong>. Excelente gusto. Mínimo problema: todavía no sabemos si es sobrino o sobrina. <span aria-hidden="true">🤷</span></p>
         <p class="seguro" data-paso="giro">Pero hay algo que sí es seguro:</p>
@@ -85,6 +98,7 @@
     </noscript>
 
   </main>
+  <canvas class="confetti" aria-hidden="true"></canvas>
   <script src="app.js"></script>
 </body>
 </html>
