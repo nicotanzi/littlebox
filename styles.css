@@ -1,0 +1,40 @@
+/* TíoBox — estilo mínimo legible (la identidad visual llega después). */
+:root {
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #2b211b;
+  background: #fbf4e8;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+[hidden] { display: none !important; }
+
+.btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #2b211b;
+  outline-offset: 3px;
+}
+
+.catalogo { list-style: none; padding: 0; }
+
+dt { font-weight: 600; display: inline; }
+dd { display: inline; margin: 0; }

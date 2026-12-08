@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light">
+  <title>TíoBox — Tenés un regalo</title>
+  <meta name="description" content="Tenés un regalo esperándote. Abrilo cuando quieras.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='13' width='24' height='16' rx='2' fill='%23B4532A'/%3E%3Crect x='2' y='9' width='28' height='6' rx='2' fill='%23C9662F'/%3E%3Crect x='14' y='9' width='4' height='20' fill='%23E0A526'/%3E%3Cpath d='M16 9c-3-6-9-5-8-1s8 1 8 1zm0 0c3-6 9-5 8-1s-8 1-8 1z' fill='%23E0A526'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.screen { display: none !important; }</style></noscript>
+</head>
+<body>
+  <main class="app">
+
+    <section class="screen screen--tarjeta" id="tarjeta" aria-labelledby="tarjeta-titulo">
+      <p class="brand">TíoBox</p>
+      <p class="tagline">Tarjeta de regalo · Experiencia única</p>
+      <dl class="para-de">
+        <div><dt>Para:</dt> <dd>Lucas</dd></div>
+        <div><dt>De:</dt> <dd>los futuros papás</dd></div>
+      </dl>
+      <h1 class="screen-title" id="tarjeta-titulo" tabindex="-1">Lucas, tenés un regalo <span aria-hidden="true">🎁</span></h1>
+      <p>Alguien pensó que te merecías una experiencia inolvidable. Y no, no es un fin de semana en un spa.</p>
+      <button type="button" class="btn" data-action="abrir">Abrir mi regalo</button>
+      <p class="letra-chica">Letra chica: válido para 1 (un) Lucas. Intransferible. No canjeable por dinero ni por un perro.</p>
+    </section>
+
+    <section class="screen screen--eleccion" id="eleccion" aria-labelledby="eleccion-titulo" hidden>
+      <h2 class="screen-title" id="eleccion-titulo" tabindex="-1">Elegí tu experiencia</h2>
+      <p>Tenemos dos opciones en el catálogo. Elegí con el corazón.</p>
+      <ul class="catalogo">
+        <li class="experiencia">
+          <h3>Experiencia Sobrino</h3>
+          <p>Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., un fan número uno de por vida.</p>
+          <p>Duración: para siempre.</p>
+          <button type="button" class="btn" data-action="elegir" data-eleccion="Sobrino">Elegir Sobrino</button>
+        </li>
+        <li class="experiencia">
+          <h3>Experiencia Sobrina</h3>
+          <p>Incluye: partidos en la plaza, preguntas imposibles a las 7 a. m., una fan número uno de por vida.</p>
+          <p>Duración: para siempre.</p>
+          <button type="button" class="btn" data-action="elegir" data-eleccion="Sobrina">Elegir Sobrina</button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="screen screen--revelacion" id="revelacion" aria-labelledby="revelacion-titulo" hidden>
+      <div class="anuncio" aria-live="polite" aria-atomic="true">
+        <p class="giro" data-paso="giro">Elegiste <strong data-eleccion-texto>Sobrino</strong>. Excelente gusto. Mínimo problema: todavía no sabemos si es sobrino o sobrina. <span aria-hidden="true">🤷</span></p>
+        <p class="seguro" data-paso="giro">Pero hay algo que sí es seguro:</p>
+        <h2 class="screen-title titular" id="revelacion-titulo" tabindex="-1" data-paso="titular">¡Vas a ser tío! <span aria-hidden="true">🎉</span></h2>
+      </div>
+      <dl class="ficha" data-paso="final">
+        <div><dt>Experiencia:</dt> <dd>Ser Tío</dd></div>
+        <div><dt>Válido para:</dt> <dd>Lucas</dd></div>
+        <div><dt>Duración:</dt> <dd>toda la vida</dd></div>
+        <div><dt>Fecha de entrega:</dt> <dd>cuando el bebé quiera</dd></div>
+      </dl>
+      <p class="cierre" data-paso="final">No hay nadie a quien nos guste más regalarle esto. Te queremos, tío.</p>
+      <button type="button" class="btn" data-action="reiniciar" data-paso="final">Volver a abrir</button>
+    </section>
+
+    <noscript>
+      <section class="screen-fallback">
+        <p class="brand">TíoBox</p>
+        <h1>¡Vas a ser tío! <span aria-hidden="true">🎉</span></h1>
+        <p>No hay nadie a quien nos guste más regalarle esto. Te queremos, tío.</p>
+      </section>
+    </noscript>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
